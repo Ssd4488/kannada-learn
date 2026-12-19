@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Lessons - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html" class="active">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>📖 Lessons</h1>
+            <p>Learn Kannada step by step — alphabet, numbers, greetings, grammar</p>
+        </div>
+
+        <div class="tabs" id="lesson-tabs">
+            <button class="tab active" data-tab="tab-vowels">Vowels</button>
+            <button class="tab" data-tab="tab-consonants">Consonants</button>
+            <button class="tab" data-tab="tab-numbers">Numbers</button>
+            <button class="tab" data-tab="tab-greetings">Greetings</button>
+            <button class="tab" data-tab="tab-grammar">Grammar</button>
+        </div>
+
+        <div id="tab-vowels" class="tab-content active">
+            <h2 class="section-title">Vowels — ಸ್ವರಗಳು</h2>
+            <p class="section-subtitle">Click any letter to hear its pronunciation</p>
+            <div class="letter-grid" id="vowel-grid"></div>
+        </div>
+
+        <div id="tab-consonants" class="tab-content">
+            <h2 class="section-title">Consonants — ವ್ಯಂಜನಗಳು</h2>
+            <p class="section-subtitle">Click any letter to hear its pronunciation</p>
+            <div class="letter-grid" id="consonant-grid"></div>
+        </div>
+
+        <div id="tab-numbers" class="tab-content">
+            <h2 class="section-title">Numbers — ಸಂಖ್ಯೆಗಳು</h2>
+            <table class="data-table">
+                <thead>
+                    <tr><th>#</th><th>Kannada</th><th>Word</th><th>Pronunciation</th><th>Hindi</th><th>🔊</th></tr>
+                </thead>
+                <tbody id="number-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-greetings" class="tab-content">
+            <h2 class="section-title">Greetings & Daily Phrases</h2>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Kannada</th><th>Pronunciation</th><th>Hindi</th><th>English</th><th>🔊</th></tr>
+                </thead>
+                <tbody id="greeting-table"></tbody>
+            </table>
+
+            <h2 class="section-title" style="margin-top:3rem">Daily Phrases</h2>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Kannada</th><th>Pronunciation</th><th>Hindi</th><th>English</th><th>🔊</th></tr>
+                </thead>
+                <tbody id="daily-table"></tbody>
+            </table>
+        </div>
+
+        <div id="tab-grammar" class="tab-content">
+            <h2 class="section-title">Basic Grammar</h2>
+
+            <div class="quiz-card" style="text-align:left; margin-bottom:2rem">
+                <h3 style="color:var(--secondary); margin-bottom:1rem">📐 Sentence Structure (SOV)</h3>
+                <p style="margin-bottom:1rem">Kannada uses <strong>Subject + Object + Verb</strong> order — same as Hindi, different from English (SVO).</p>
+                <div id="grammar-examples"></div>
+            </div>
+
+            <h3 style="color:var(--text-bright); margin-bottom:1rem">Pronouns — ಸರ್ವನಾಮ</h3>
+            <table class="data-table" style="margin-bottom:2rem">
+                <thead><tr><th>Kannada</th><th>Pronunciation</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead>
+                <tbody id="pronoun-table"></tbody>
+            </table>
+
+            <h3 style="color:var(--text-bright); margin-bottom:1rem">Common Verbs — ಕ್ರಿಯಾಪದಗಳು</h3>
+            <table class="data-table">
+                <thead><tr><th>Kannada</th><th>Pronunciation</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead>
+                <tbody id="verb-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></div>
+            <div class="footer-links">
+                <a href="lessons.html">Lessons</a>
+                <a href="phrases.html">Phrases</a>
+                <a href="talk.html">Talk & Learn</a>
+                <a href="quiz.html">Quiz</a>
+            </div>
+            <p class="footer-tagline">Built with ❤️ for friends learning Kannada | <span class="kannada-text">ಕನ್ನಡ ಕಲಿಯಿರಿ</span></p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress-tracker.js"></script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+    <script>
+    function renderLetterGrid(containerId, letters) {
+        const grid = document.getElementById(containerId);
+        letters.forEach(l => {
+            const card = document.createElement('div');
+            card.className = 'letter-card';
+            card.innerHTML = `
+                <span class="letter">${l.kannada}</span>
+                <span class="transliteration">${l.transliteration}</span>
+                <span class="equivalent">${l.hindi}</span>
+            `;
+            card.addEventListener('click', () => speakKannada(l.kannada));
+            grid.appendChild(card);
+        });
+    }
+
+    function renderPhraseTable(tableId, phrases) {
+        const tbody = document.getElementById(tableId);
+        phrases.forEach(p => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="kannada">${p.kannada}</td>
+                <td>${p.transliteration}</td>
+                <td>${p.hindi}</td>
+                <td>${p.english}</td>
+                <td><button class="btn-icon" onclick="speakKannada('${p.kannada.replace(/'/g, "\\'")}')">🔊</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    renderLetterGrid('vowel-grid', KANNADA_DATA.vowels);
+    renderLetterGrid('consonant-grid', KANNADA_DATA.consonants);
+
+    const numBody = document.getElementById('number-table');
+    KANNADA_DATA.numbers.forEach(n => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${n.number}</td>
+            <td class="kannada">${n.kannada}</td>
+            <td class="kannada">${n.word}</td>
+            <td>${n.transliteration}</td>
+            <td>${n.hindi}</td>
+            <td><button class="btn-icon" onclick="speakKannada('${n.word}')">🔊</button></td>
+        `;
+        numBody.appendChild(tr);
+    });
+
+    renderPhraseTable('greeting-table', KANNADA_DATA.greetings);
+    renderPhraseTable('daily-table', KANNADA_DATA.dailyPhrases);
+
+    const grammarEx = document.getElementById('grammar-examples');
+    KANNADA_DATA.grammar.sentenceStructure.examples.forEach(ex => {
+        grammarEx.innerHTML += `
+            <div style="background:var(--bg);padding:1rem;border-radius:8px;margin-bottom:0.75rem">
+                <div class="kannada" style="font-size:1.2rem;color:var(--secondary)">${ex.kannada}</div>
+                <div style="color:var(--text-muted);font-size:0.85rem">${ex.transliteration} | Structure: ${ex.structure}</div>
+                <div style="margin-top:0.25rem"><span class="lang-tag hindi">Hindi: ${ex.hindi}</span> <span class="lang-tag english">English: ${ex.english}</span></div>
+            </div>
+        `;
+    });
+
+    renderPhraseTable('pronoun-table', KANNADA_DATA.grammar.pronouns.items);
+    renderPhraseTable('verb-table', KANNADA_DATA.grammar.commonVerbs.items);
+
+    initTabs('#lesson-tabs');
+
+    // Show checkmarks on completed lesson tabs
+    async function showLessonCheckmarks() {
+        if (typeof tracker === 'undefined') return;
+        const data = await tracker.get();
+        const completed = data.lessonsCompleted || [];
+        document.querySelectorAll('#lesson-tabs .tab').forEach(tab => {
+            const id = tab.dataset.tab;
+            if (id && completed.includes(id) && !tab.querySelector('.tab-check')) {
+                tab.insertAdjacentHTML('beforeend', '<span class="tab-check">&#10003;</span>');
+            }
+        });
+    }
+
+    function markTabDone(tab) {
+        if (!tab.querySelector('.tab-check')) {
+            tab.insertAdjacentHTML('beforeend', '<span class="tab-check">&#10003;</span>');
+        }
+    }
+
+    // Track lesson tab views as completions
+    document.querySelectorAll('#lesson-tabs .tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const lessonId = tab.dataset.tab;
+            if (lessonId && typeof tracker !== 'undefined') {
+                tracker.markLessonComplete(lessonId);
+                markTabDone(tab);
+            }
+        });
+    });
+    // Mark first tab as visited on load
+    if (typeof tracker !== 'undefined') {
+        const firstTab = document.querySelector('#lesson-tabs .tab.active');
+        if (firstTab && firstTab.dataset.tab) {
+            tracker.markLessonComplete(firstTab.dataset.tab);
+            markTabDone(firstTab);
+        }
+    }
+    // Load checkmarks after auth resolves
+    if (typeof auth !== 'undefined') {
+        auth.onAuthStateChanged(() => setTimeout(showLessonCheckmarks, 500));
+    } else {
+        showLessonCheckmarks();
+    }
+    </script>
+</body>
+</html>

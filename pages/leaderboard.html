@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Leaderboard - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-header { text-align: center; padding: 3rem 1rem 1.5rem; }
+        .page-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .page-header p { color: var(--text-muted); max-width: 500px; margin: 0 auto; }
+
+        .profile-section {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            padding: 0 1.5rem;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            margin: 0 auto 1rem;
+            overflow: hidden;
+        }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .profile-name { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+
+        /* XP Bar */
+        #xp-bar { margin: 1.5rem 0; }
+        .xp-level { font-size: 1.1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; }
+        .xp-bar-track {
+            height: 12px;
+            background: var(--bg-hover);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .xp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+        .xp-info { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.85rem; color: var(--text-muted); }
+
+        /* Streak */
+        #streak-widget {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: var(--bg-hover);
+            border-radius: 0.75rem;
+        }
+        .streak-flame { font-size: 2rem; }
+        .streak-num { font-size: 2rem; font-weight: 700; color: var(--secondary); }
+        .streak-label { font-weight: 500; }
+        .streak-best { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* Badges */
+        .badges-section {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            padding: 0 1.5rem;
+        }
+        .section-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; }
+
+        #badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.75rem;
+        }
+        .badge-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .badge-item.earned { border-color: var(--secondary); }
+        .badge-item.earned:hover { transform: scale(1.05); }
+        .badge-item.locked { opacity: 0.5; }
+        .badge-icon { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+        .badge-name { font-size: 0.75rem; font-weight: 500; display: block; }
+
+        /* Leaderboard */
+        .lb-section {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .lb-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            margin-bottom: 0.5rem;
+            transition: transform 0.2s;
+        }
+        .lb-row:hover { transform: translateX(4px); }
+        .lb-row.lb-me { border-color: var(--primary); background: rgba(218, 165, 32, 0.1); }
+
+        .lb-rank { font-size: 1.3rem; font-weight: 700; min-width: 2.5rem; text-align: center; }
+        .lb-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); }
+        .lb-info { flex: 1; }
+        .lb-name { font-weight: 600; }
+        .lb-meta { font-size: 0.75rem; color: var(--text-muted); }
+        .lb-xp { font-weight: 700; color: var(--secondary); font-size: 1.1rem; }
+
+        /* XP Toast */
+        .xp-toast {
+            position: fixed;
+            top: 80px;
+            right: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            z-index: 9999;
+        }
+        .xp-toast.show { transform: translateX(0); }
+
+        /* Badge Toast */
+        .badge-toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120%);
+            background: var(--bg-card);
+            border: 2px solid var(--secondary);
+            color: var(--text);
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+            z-index: 9999;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .badge-toast.show { transform: translateX(-50%) translateY(0); }
+        .badge-toast-icon { font-size: 2rem; }
+
+        .login-prompt {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--text-muted);
+        }
+        .login-prompt h2 { margin-bottom: 1rem; }
+
+        @media (max-width: 600px) {
+            #badge-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <main>
+        <div class="page-header fade-in">
+            <h1>🏆 Leaderboard</h1>
+            <p>Track your progress, earn badges, and compete with friends!</p>
+        </div>
+
+        <div id="gamify-content" style="display:none">
+            <!-- Profile & XP -->
+            <div class="profile-section fade-in">
+                <div class="profile-card">
+                    <div class="profile-avatar" id="profile-avatar"></div>
+                    <div class="profile-name" id="profile-name">Loading...</div>
+                    <div id="xp-bar"></div>
+                    <div id="streak-widget"></div>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="badges-section fade-in">
+                <h2 class="section-title">🎖️ Badges</h2>
+                <div id="badge-grid"></div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="lb-section fade-in">
+                <h2 class="section-title">Rankings</h2>
+                <div class="lb-sort-tabs">
+                    <button class="lb-sort-btn active" data-sort="xp">By XP</button>
+                    <button class="lb-sort-btn" data-sort="streak">By Streak</button>
+                    <button class="lb-sort-btn" data-sort="badges">By Badges</button>
+                </div>
+                <div id="leaderboard-list"></div>
+            </div>
+        </div>
+
+        <div id="login-prompt" class="login-prompt fade-in" style="display:none">
+            <div class="lb-section">
+                <h2 class="section-title">Top Learners</h2>
+                <div id="public-leaderboard"></div>
+                <div style="text-align:center;margin-top:1.5rem">
+                    <p style="color:var(--text-muted);margin-bottom:0.75rem">Sign in to track your XP and join the rankings!</p>
+                    <button class="btn btn-primary" onclick="signIn()">Sign In with Google</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand"><span class="logo" style="width:36px;height:36px;font-size:1rem">ಕ</span><span>Learn Kannada</span></div>
+        <div class="footer-links">
+            <a href="lessons.html">Lessons</a>
+            <a href="phrases.html">Phrases</a>
+            <a href="talk.html">Talk & Learn</a>
+            <a href="quiz.html">Quiz</a>
+        </div>
+        <p class="footer-copy">Built with ❤️ for friends learning Kannada | ಕನ್ನಡ ಕಲಿಯಿರಿ</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress-tracker.js"></script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+    <script>
+        let currentSort = 'xp';
+
+        async function loadLeaderboard(sortBy) {
+            currentSort = sortBy;
+            document.querySelectorAll('.lb-sort-btn').forEach(b => b.classList.toggle('active', b.dataset.sort === sortBy));
+            await Gamify.renderLeaderboard('leaderboard-list', sortBy);
+        }
+
+        async function loadPublicLeaderboard() {
+            const el = document.getElementById('public-leaderboard');
+            if (!el) return;
+            try {
+                const snap = await db.collection('leaderboard').orderBy('xp', 'desc').limit(5).get();
+                const entries = snap.docs.map(d => d.data());
+                if (entries.length === 0) {
+                    el.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:1rem">No learners yet. Be the first!</div>';
+                    return;
+                }
+                el.innerHTML = entries.map((e, i) => {
+                    const initial = (e.name || '?')[0];
+                    const fallback = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="%237C3AED"/><text x="20" y="26" text-anchor="middle" fill="white" font-size="18">' + initial + '</text></svg>');
+                    const rank = i === 0 ? '&#x1F947;' : i === 1 ? '&#x1F948;' : i === 2 ? '&#x1F949;' : i + 1;
+                    return `<div class="lb-row">
+                        <div class="lb-rank">${rank}</div>
+                        <img class="lb-avatar" src="${e.photoURL || fallback}" onerror="this.src='${fallback}';this.onerror=null" alt="">
+                        <div class="lb-info"><div class="lb-name">${e.name || 'Anonymous'}</div><div class="lb-meta">${e.level} · ${e.xp} XP</div></div>
+                        <div class="lb-xp">${e.xp} XP</div>
+                    </div>`;
+                }).join('');
+            } catch(e) {
+                el.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:1rem">Could not load leaderboard</div>';
+            }
+        }
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                document.getElementById('gamify-content').style.display = 'block';
+                document.getElementById('login-prompt').style.display = 'none';
+                const initial = (user.displayName || 'U')[0];
+                const fallback = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="%237C3AED"/><text x="40" y="52" text-anchor="middle" fill="white" font-size="36">' + initial + '</text></svg>');
+                const img = document.createElement('img');
+                img.src = user.photoURL || fallback;
+                img.alt = user.displayName || '';
+                img.onerror = () => { img.src = fallback; img.onerror = null; };
+                const avatarEl = document.getElementById('profile-avatar');
+                avatarEl.innerHTML = '';
+                avatarEl.appendChild(img);
+                document.getElementById('profile-name').textContent = user.displayName || user.email;
+                setTimeout(() => loadLeaderboard('xp'), 1500);
+
+                document.querySelectorAll('.lb-sort-btn').forEach(btn => {
+                    btn.addEventListener('click', () => loadLeaderboard(btn.dataset.sort));
+                });
+            } else {
+                document.getElementById('gamify-content').style.display = 'none';
+                document.getElementById('login-prompt').style.display = 'block';
+                loadPublicLeaderboard();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Talk & Learn - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html" class="active">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>🎤 Talk & Learn</h1>
+            <p>Interactive voice tutor — speak, listen, and learn Kannada</p>
+        </div>
+
+        <div class="talk-container">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="conversation" onclick="switchMode('conversation')">🤖 AI Conversation</button>
+                <button class="mode-btn" data-mode="practice" onclick="switchMode('practice')">📖 Structured Practice</button>
+            </div>
+
+            <div class="chat-box" id="chat-box"></div>
+
+            <div class="chat-input-area">
+                <select id="speech-lang" class="btn btn-sm" style="background:var(--bg-card);color:var(--text);border:1px solid var(--border);padding:0.5rem">
+                    <option value="kn-IN">Kannada</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="en-US">English</option>
+                </select>
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type here or use mic →">
+                <button class="btn btn-primary btn-sm" onclick="handleSend()">Send</button>
+                <button class="mic-btn" id="mic-btn" onclick="toggleRecording()">🎤</button>
+            </div>
+
+            <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:0.75rem">
+                🎤 Mic works in Chrome/Edge | Select language before speaking | Or just type!
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></div>
+            <div class="footer-links">
+                <a href="lessons.html">Lessons</a>
+                <a href="phrases.html">Phrases</a>
+                <a href="talk.html">Talk & Learn</a>
+                <a href="quiz.html">Quiz</a>
+            </div>
+            <p class="footer-tagline">Built with ❤️ for friends learning Kannada | <span class="kannada-text">ಕನ್ನಡ ಕಲಿಯಿರಿ</span></p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/talk.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress-tracker.js"></script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Phrases - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html" class="active">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>🗣️ Hindi ↔ Kannada ↔ English Phrases</h1>
+            <p>Side-by-side comparisons — click 🔊 to hear any phrase</p>
+        </div>
+
+        <div class="tabs" id="phrase-tabs">
+            <button class="tab active" data-tab="tab-greetings">Greetings</button>
+            <button class="tab" data-tab="tab-daily">Daily Phrases</button>
+            <button class="tab" data-tab="tab-food">Food & Drink</button>
+            <button class="tab" data-tab="tab-travel">Travel</button>
+            <button class="tab" data-tab="tab-family">Family</button>
+            <button class="tab" data-tab="tab-colors">Colors</button>
+        </div>
+
+        <div id="tab-greetings" class="tab-content active">
+            <table class="data-table"><thead><tr><th>Kannada</th><th>Transliteration</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead><tbody id="p-greetings"></tbody></table>
+        </div>
+        <div id="tab-daily" class="tab-content">
+            <table class="data-table"><thead><tr><th>Kannada</th><th>Transliteration</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead><tbody id="p-daily"></tbody></table>
+        </div>
+        <div id="tab-food" class="tab-content">
+            <table class="data-table"><thead><tr><th>Kannada</th><th>Transliteration</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead><tbody id="p-food"></tbody></table>
+        </div>
+        <div id="tab-travel" class="tab-content">
+            <table class="data-table"><thead><tr><th>Kannada</th><th>Transliteration</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead><tbody id="p-travel"></tbody></table>
+        </div>
+        <div id="tab-family" class="tab-content">
+            <table class="data-table"><thead><tr><th>Kannada</th><th>Transliteration</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead><tbody id="p-family"></tbody></table>
+        </div>
+        <div id="tab-colors" class="tab-content">
+            <table class="data-table"><thead><tr><th>Kannada</th><th>Transliteration</th><th>Hindi</th><th>English</th><th>🔊</th></tr></thead><tbody id="p-colors"></tbody></table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></div>
+            <div class="footer-links">
+                <a href="lessons.html">Lessons</a>
+                <a href="phrases.html">Phrases</a>
+                <a href="talk.html">Talk & Learn</a>
+                <a href="quiz.html">Quiz</a>
+            </div>
+            <p class="footer-tagline">Built with ❤️ for friends learning Kannada | <span class="kannada-text">ಕನ್ನಡ ಕಲಿಯಿರಿ</span></p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+    function fillTable(id, data) {
+        const tbody = document.getElementById(id);
+        data.forEach(p => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="kannada">${p.kannada}</td>
+                <td>${p.transliteration}</td>
+                <td>${p.hindi}</td>
+                <td>${p.english}</td>
+                <td><button class="btn-icon" onclick="speakKannada('${p.kannada.replace(/'/g, "\\'")}')">🔊</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    fillTable('p-greetings', KANNADA_DATA.greetings);
+    fillTable('p-daily', KANNADA_DATA.dailyPhrases);
+    fillTable('p-food', KANNADA_DATA.food);
+    fillTable('p-travel', KANNADA_DATA.travel);
+    fillTable('p-family', KANNADA_DATA.family);
+    fillTable('p-colors', KANNADA_DATA.colors);
+    initTabs('#phrase-tabs');
+    </script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+</body>
+</html>

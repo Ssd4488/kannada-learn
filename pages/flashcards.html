@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Flashcards - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-header { text-align: center; padding: 3rem 1rem 1.5rem; }
+        .page-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .page-header p { color: var(--text-muted); max-width: 500px; margin: 0 auto; }
+
+        /* Stats bar */
+        .srs-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1rem 1rem 2rem;
+            flex-wrap: wrap;
+        }
+        .srs-stat {
+            text-align: center;
+            min-width: 70px;
+        }
+        .srs-stat-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .srs-stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Deck picker */
+        .deck-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 0.75rem;
+            padding: 0 1.5rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .deck-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 1rem 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+            color: var(--text);
+            font-family: inherit;
+        }
+        .deck-btn:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .deck-btn.active {
+            border-color: var(--primary);
+            background: rgba(218, 165, 32, 0.1);
+        }
+        .deck-icon { font-size: 1.5rem; }
+        .deck-label { font-size: 0.8rem; font-weight: 500; }
+        .deck-count {
+            font-size: 0.7rem;
+            background: var(--primary);
+            color: #fff;
+            padding: 0.1rem 0.5rem;
+            border-radius: 10px;
+        }
+        .deck-add {
+            font-size: 0.7rem;
+            color: var(--accent);
+        }
+
+        /* Review area */
+        .review-area {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 1.5rem 3rem;
+        }
+        .review-progress {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .review-bar {
+            height: 4px;
+            background: var(--bg-card);
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        .review-bar-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        /* Flashcard */
+        .flashcard {
+            perspective: 800px;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            min-height: 250px;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg, 16px);
+            backdrop-filter: blur(10px);
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        .fc-kannada {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        .fc-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+        .fc-translit {
+            font-size: 1rem;
+            color: var(--accent);
+            margin: 0.25rem 0;
+        }
+        .fc-meaning {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-bright);
+            text-align: center;
+        }
+
+        /* Review buttons */
+        .review-buttons {
+            display: none;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .rbtn {
+            flex: 1;
+            max-width: 100px;
+            padding: 0.75rem 0.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: center;
+            transition: transform var(--transition);
+            color: var(--text);
+        }
+        .rbtn:hover { transform: translateY(-2px); }
+        .rbtn-label { display: block; font-weight: 600; font-size: 0.85rem; }
+        .rbtn-time { display: block; font-size: 0.7rem; color: var(--text-muted); margin-top: 0.2rem; }
+        .rbtn-again { border-color: #ef4444; }
+        .rbtn-again:hover { background: rgba(239,68,68,0.15); }
+        .rbtn-hard { border-color: #f59e0b; }
+        .rbtn-hard:hover { background: rgba(245,158,11,0.15); }
+        .rbtn-good { border-color: #10b981; }
+        .rbtn-good:hover { background: rgba(16,185,129,0.15); }
+        .rbtn-easy { border-color: #3b82f6; }
+        .rbtn-easy:hover { background: rgba(59,130,246,0.15); }
+
+        /* Empty state */
+        .srs-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+        }
+        .srs-empty h3 {
+            color: var(--text-bright);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .deck-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+            .fc-kannada { font-size: 2.25rem; }
+            .flashcard-inner { min-height: 200px; }
+            .srs-stats { gap: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html" class="active">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <main>
+        <div class="page-header fade-in">
+            <h1>🃏 Flashcards</h1>
+            <p>Spaced repetition — the app knows what you need to review. Add decks and study smart.</p>
+        </div>
+
+        <div id="srs-stats" class="srs-stats fade-in"></div>
+
+        <div class="section-label fade-in" style="text-align:center;margin-bottom:0.75rem">
+            <span style="color:var(--text-muted);font-size:0.85rem">Tap a deck to add/remove it from your study queue</span>
+        </div>
+        <div id="srs-decks" class="deck-grid fade-in"></div>
+
+        <div id="srs-review" class="review-area fade-in"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand"><span class="logo" style="width:36px;height:36px;font-size:1rem">ಕ</span><span>Learn Kannada</span></div>
+        <div class="footer-links">
+            <a href="lessons.html">Lessons</a>
+            <a href="phrases.html">Phrases</a>
+            <a href="talk.html">Talk & Learn</a>
+            <a href="quiz.html">Quiz</a>
+        </div>
+        <p class="footer-copy">Built with ❤️ for friends learning Kannada | ಕನ್ನಡ ಕಲಿಯಿರಿ</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress-tracker.js"></script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+    <script src="../js/srs.js"></script>
+    <script>
+    SRS.init();
+    </script>
+</body>
+</html>

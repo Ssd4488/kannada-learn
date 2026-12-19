@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Videos - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html" class="active">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>🎬 YouTube Videos</h1>
+            <p>Best channels for learning Kannada — in Hindi and English</p>
+        </div>
+
+        <div class="tabs" id="video-tabs">
+            <button class="tab active" data-tab="tab-hindi">Hindi Medium</button>
+            <button class="tab" data-tab="tab-english">English Medium</button>
+            <button class="tab" data-tab="tab-channels">All Channels</button>
+        </div>
+
+        <div id="tab-hindi" class="tab-content active">
+            <h2 class="section-title">Learn Kannada in Hindi</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLOb5Wwt1GhOmfwBXC5IGuDvtNc-Ub8N1c" allowfullscreen loading="lazy"></iframe>
+                    <div class="video-info">
+                        <h3>Learn Kannada Through Hindi</h3>
+                        <p>Complete Kannada learning series in Hindi. Great for Hindi speakers.</p>
+                        <span class="channel-tag">Hindi</span>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLjR_rtaV4PoSw6otyVdpv9qeJh3oNgjo8" allowfullscreen loading="lazy"></iframe>
+                    <div class="video-info">
+                        <h3>Kannada Sikhen — Learn in 30 Days</h3>
+                        <p>Structured Hindi-to-Kannada course. Step-by-step daily lessons.</p>
+                        <span class="channel-tag">Hindi</span>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLhbMh5-4IT_NHn6_D5YLAak0kWSg7Lawz" allowfullscreen loading="lazy"></iframe>
+                    <div class="video-info">
+                        <h3>Speak Kannada Fluently</h3>
+                        <p>Conversational Kannada for Hindi speakers. Practical phrases.</p>
+                        <span class="channel-tag">Hindi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-english" class="tab-content">
+            <h2 class="section-title">Learn Kannada in English</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLOb5Wwt1GhOkY5xCbbl_J6Tkd2-YmZ46B" allowfullscreen loading="lazy"></iframe>
+                    <div class="video-info">
+                        <h3>Learn Kannada Through English</h3>
+                        <p>Comprehensive English-to-Kannada series. Phrases, grammar, culture.</p>
+                        <span class="channel-tag">English</span>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLaXrlhEl6rFL8LZ7Gf0UKlEJLTTNkUTk_" allowfullscreen loading="lazy"></iframe>
+                    <div class="video-info">
+                        <h3>Spoken Kannada Online Classes</h3>
+                        <p>Well-structured spoken Kannada lessons in English.</p>
+                        <span class="channel-tag">English</span>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLB9o1Klq6WUSkERx6trbwJY9JD0I6f8jh" allowfullscreen loading="lazy"></iframe>
+                    <div class="video-info">
+                        <h3>Kannada for Beginners</h3>
+                        <p>Step-by-step beginner lessons covering words and sentences.</p>
+                        <span class="channel-tag">English</span>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/videoseries?list=PLMuxZl10-nrWikDNeOpUJcPNCIrR3vCOX" allowfullscreen loading="lazy"></iframe>
+                    <div class="video-info">
+                        <h3>Everyday Conversations</h3>
+                        <p>Simple daily conversations and common phrases in Kannada.</p>
+                        <span class="channel-tag">English</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-channels" class="tab-content">
+            <h2 class="section-title">All Recommended Channels</h2>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Channel</th><th>Language</th><th>Focus</th><th>Link</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>correctKannada</td><td><span class="resource-tag hindi">Hindi</span></td><td>Grammar series, detailed</td><td><a href="https://www.youtube.com/@correctKannada" target="_blank">YouTube →</a></td></tr>
+                    <tr><td>Kannada TV</td><td><span class="resource-tag hindi">Hindi</span></td><td>Slow, in-depth lessons</td><td><a href="https://www.youtube.com/@KannadaTV" target="_blank">YouTube →</a></td></tr>
+                    <tr><td>KannadaGottilla</td><td><span class="resource-tag english">English</span></td><td>Phrases, grammar, culture</td><td><a href="https://www.youtube.com/@KannadaGottilla" target="_blank">YouTube →</a></td></tr>
+                    <tr><td>Kannada Baruthe</td><td><span class="resource-tag english">English</span></td><td>Beginner lessons</td><td><a href="https://www.youtube.com/@KannadaBaruthe" target="_blank">YouTube →</a></td></tr>
+                    <tr><td>Learn Kannada with Kaushik</td><td><span class="resource-tag english">English</span></td><td>Comprehensive</td><td><a href="https://www.youtube.com/@LearnKannadawithKaushik" target="_blank">YouTube →</a></td></tr>
+                    <tr><td>Mango Kannada</td><td><span class="resource-tag english">English</span></td><td>Sentence formation</td><td><a href="https://www.youtube.com/@MangoKannada" target="_blank">YouTube →</a></td></tr>
+                    <tr><td>Sugama Kannada</td><td><span class="resource-tag english">English</span></td><td>Script learning</td><td><a href="https://www.youtube.com/@SugamaKannada" target="_blank">YouTube →</a></td></tr>
+                    <tr><td>1 Minute Kannada Class</td><td><span class="resource-tag english">English</span></td><td>Bite-sized daily</td><td><a href="https://www.youtube.com/@1MinuteKannadaClass" target="_blank">YouTube →</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></div>
+            <div class="footer-links">
+                <a href="lessons.html">Lessons</a>
+                <a href="phrases.html">Phrases</a>
+                <a href="talk.html">Talk & Learn</a>
+                <a href="quiz.html">Quiz</a>
+            </div>
+            <p class="footer-tagline">Built with ❤️ for friends learning Kannada | <span class="kannada-text">ಕನ್ನಡ ಕಲಿಯಿರಿ</span></p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>initTabs('#video-tabs');</script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+</body>
+</html>

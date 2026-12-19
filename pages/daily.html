@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Daily Challenge - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-header { text-align: center; padding: 3rem 1rem 1.5rem; }
+        .page-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .page-header p { color: var(--text-muted); max-width: 500px; margin: 0 auto; }
+
+        .daily-container {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            padding: 0 1.5rem;
+        }
+
+        /* Status bar */
+        .daily-status-bar {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .daily-status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+        .daily-status-item.done {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        /* Section titles */
+        .daily-section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Phrase of day */
+        .daily-phrase-card {
+            background: linear-gradient(135deg, rgba(218, 165, 32, 0.15), rgba(226, 88, 34, 0.1));
+            border: 1px solid var(--primary);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .daily-phrase-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .daily-phrase-kannada {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        .daily-phrase-translit {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        .daily-phrase-english {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .daily-phrase-usage {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .daily-phrase-listen {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .daily-phrase-listen:hover { opacity: 0.9; }
+
+        /* Quiz */
+        .daily-quiz-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .daily-quiz-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .daily-quiz-score { font-weight: 600; color: var(--secondary); }
+        .daily-quiz-prompt { text-align: center; margin-bottom: 1.5rem; }
+        .daily-quiz-kannada { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .daily-quiz-translit { font-size: 1rem; color: var(--primary); font-style: italic; }
+        .daily-quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .daily-quiz-opt {
+            padding: 0.75rem 1rem;
+            background: var(--bg-hover);
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            color: var(--text);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .daily-quiz-opt:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: rgba(218, 165, 32, 0.1);
+        }
+        .daily-quiz-opt.correct {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+        .daily-quiz-opt.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        /* Quiz result */
+        .daily-quiz-result { text-align: center; padding: 2rem 0; }
+        .daily-quiz-emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+        .daily-quiz-result-text { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .daily-quiz-xp { color: var(--secondary); font-weight: 600; margin-bottom: 1rem; }
+
+        /* Game card */
+        .daily-game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .daily-game-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+        .daily-game-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+
+        /* Notification settings */
+        .notify-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .notify-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .notify-info { flex: 1; }
+        .notify-title { font-weight: 600; margin-bottom: 0.25rem; }
+        .notify-desc { font-size: 0.85rem; color: var(--text-muted); }
+        .notify-toggle {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: var(--bg-hover);
+            border-radius: 13px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+        }
+        .notify-toggle.on { background: var(--primary); }
+        .notify-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .notify-toggle.on::after { transform: translateX(22px); }
+
+        @media (max-width: 600px) {
+            .daily-quiz-options { grid-template-columns: 1fr; }
+            .daily-phrase-kannada { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html" class="active">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <main>
+        <div class="page-header fade-in">
+            <h1>📅 Daily Challenge</h1>
+            <p>Complete all three daily tasks for bonus XP!</p>
+        </div>
+
+        <!-- Completion Status -->
+        <div class="daily-container fade-in">
+            <div class="daily-status-bar" id="daily-status"></div>
+        </div>
+
+        <!-- Phrase of the Day -->
+        <div class="daily-container fade-in">
+            <div class="daily-section-title">📖 Phrase of the Day</div>
+            <div id="daily-phrase"></div>
+        </div>
+
+        <!-- Daily Quiz -->
+        <div class="daily-container fade-in">
+            <div class="daily-section-title">❓ Daily Quiz <span style="font-size:0.8rem;color:var(--text-muted)">(3 questions for bonus XP)</span></div>
+            <div id="daily-quiz"></div>
+        </div>
+
+        <!-- Daily Game -->
+        <div class="daily-container fade-in">
+            <div class="daily-section-title">🎮 Daily Game</div>
+            <div id="daily-game"></div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="daily-container fade-in">
+            <div class="daily-section-title">🔔 Reminders</div>
+            <div class="notify-card">
+                <div class="notify-row">
+                    <div class="notify-info">
+                        <div class="notify-title">Daily Reminder</div>
+                        <div class="notify-desc">Get notified at 9 AM to complete your daily challenge</div>
+                    </div>
+                    <button class="notify-toggle" id="notify-toggle" onclick="Daily._toggleNotifications()"></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand"><span class="logo" style="width:36px;height:36px;font-size:1rem">ಕ</span><span>Learn Kannada</span></div>
+        <div class="footer-links">
+            <a href="lessons.html">Lessons</a>
+            <a href="phrases.html">Phrases</a>
+            <a href="talk.html">Talk & Learn</a>
+            <a href="quiz.html">Quiz</a>
+        </div>
+        <p class="footer-copy">Built with ❤️ for friends learning Kannada | ಕನ್ನಡ ಕಲಿಯಿರಿ</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress-tracker.js"></script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+    <script>
+        Daily.renderPhraseOfDay('daily-phrase');
+        Daily.renderDailyQuiz('daily-quiz');
+        Daily.renderDailyGame('daily-game');
+        Daily.renderCompletionStatus('daily-status');
+
+        // Notification toggle
+        Daily._toggleNotifications = async function() {
+            const btn = document.getElementById('notify-toggle');
+            if (Notification.permission === 'granted') {
+                localStorage.setItem('daily_notify', localStorage.getItem('daily_notify') === 'off' ? 'on' : 'off');
+            } else {
+                const perm = await Daily.requestNotificationPermission();
+                if (perm === 'granted') localStorage.setItem('daily_notify', 'on');
+            }
+            updateToggle();
+        };
+
+        function updateToggle() {
+            const btn = document.getElementById('notify-toggle');
+            const on = Notification.permission === 'granted' && localStorage.getItem('daily_notify') !== 'off';
+            btn.classList.toggle('on', on);
+        }
+        updateToggle();
+    </script>
+</body>
+</html>

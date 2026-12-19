@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Quiz - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .opt-kannada {
+            display: block;
+            font-size: 1.25rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        .opt-translit {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html" class="active">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>✅ Quiz</h1>
+            <p>Test your Kannada knowledge — vocabulary, meanings, and more</p>
+        </div>
+
+        <div class="quiz-container">
+
+            <div id="quiz-start">
+                <div class="quiz-card">
+                    <h2 style="color:var(--secondary);margin-bottom:1rem">Choose Quiz Type</h2>
+                    <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center">
+                        <button class="btn btn-primary" onclick="startQuiz('all')">🎯 All Questions (20)</button>
+                        <button class="btn btn-secondary" onclick="startQuiz('meaning')">📖 Kannada → English</button>
+                        <button class="btn btn-secondary" onclick="startQuiz('reverse')">🔄 English → Kannada</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz-area" style="display:none">
+                <div class="quiz-score">
+                    <div class="score-item">
+                        <div class="number" id="score-correct">0</div>
+                        <div class="label">Correct</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="number" id="score-total">0</div>
+                        <div class="label">Answered</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="number" id="q-number">1</div>
+                        <div class="label">Question</div>
+                    </div>
+                </div>
+
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="progress-bar" style="width:0%"></div>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-question" id="quiz-question"></div>
+                    <div class="quiz-hint" id="quiz-hint"></div>
+                    <div class="quiz-options" id="quiz-options"></div>
+                </div>
+            </div>
+
+            <div id="quiz-result" style="display:none">
+                <div class="quiz-card">
+                    <h2 style="color:var(--secondary);margin-bottom:1rem">Quiz Complete!</h2>
+                    <div style="font-size:3rem;margin-bottom:0.5rem" id="result-msg"></div>
+                    <div class="quiz-score" style="margin-top:1.5rem">
+                        <div class="score-item">
+                            <div class="number" id="result-score">0/0</div>
+                            <div class="label">Score</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="number" id="result-pct">0%</div>
+                            <div class="label">Accuracy</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="number" id="result-best">0%</div>
+                            <div class="label">Best Score</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+                        <button class="btn btn-primary" onclick="startQuiz(quizType)">🔄 Try Again</button>
+                        <button class="btn btn-secondary" onclick="restartQuiz()">← Back to Menu</button>
+                        <a href="lessons.html" class="btn btn-accent">📖 Review Lessons</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></div>
+            <div class="footer-links">
+                <a href="lessons.html">Lessons</a>
+                <a href="phrases.html">Phrases</a>
+                <a href="talk.html">Talk & Learn</a>
+                <a href="quiz.html">Quiz</a>
+            </div>
+            <p class="footer-tagline">Built with ❤️ for friends learning Kannada | <span class="kannada-text">ಕನ್ನಡ ಕಲಿಯಿರಿ</span></p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress-tracker.js"></script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script src="../js/onboarding.js"></script>
+</body>
+</html>

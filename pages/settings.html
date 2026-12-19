@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DAA520">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Settings - Learn Kannada</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .page-header { text-align: center; padding: 3rem 1rem 1.5rem; }
+        .page-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .page-header p { color: var(--text-muted); max-width: 500px; margin: 0 auto; }
+
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            padding: 0 1.5rem;
+        }
+
+        .settings-section {
+            margin-bottom: 2rem;
+        }
+        .settings-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .setting-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .setting-row:last-child { border-bottom: none; }
+
+        .setting-info { flex: 1; }
+        .setting-label { font-weight: 500; margin-bottom: 0.15rem; }
+        .setting-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+        .setting-toggle {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: var(--bg-hover);
+            border-radius: 13px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+        .setting-toggle.on { background: var(--primary); }
+        .setting-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .setting-toggle.on::after { transform: translateX(22px); }
+
+        .setting-select {
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.4rem 0.75rem;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .setting-value {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .export-btns {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .export-btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            background: var(--bg-hover);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        .export-btn:hover { border-color: var(--primary); }
+
+        .danger-zone {
+            border-color: #ef4444;
+        }
+        .danger-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            padding: 0.6rem 1.25rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .admin-section { display: none; }
+        .admin-section.visible { display: block; }
+
+        .friend-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .friend-row:last-child { border-bottom: none; }
+        .friend-avatar { width: 36px; height: 36px; border-radius: 50%; }
+        .friend-name { font-weight: 500; flex: 1; }
+        .friend-xp { color: var(--secondary); font-weight: 600; font-size: 0.9rem; }
+
+        @media (max-width: 600px) {
+            .export-btns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand"><span class="logo">ಕ</span><span>Learn Kannada</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="lessons.html">Lessons</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="phrases.html">Phrases</a></li>
+            <li><a href="talk.html">Talk & Learn</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="flashcards.html">Flashcards</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="scenarios.html">Scenarios</a></li>
+            <li><a href="daily.html">Daily</a></li>
+            <li><a href="settings.html" class="active">Settings</a></li>
+            <li><a href="resources.html">Resources</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    </nav>
+
+    <main>
+        <div class="page-header fade-in">
+            <h1>⚙️ Settings</h1>
+            <p>Customize your learning experience</p>
+        </div>
+
+        <div class="settings-container">
+            <!-- Preferences -->
+            <div class="settings-section fade-in">
+                <div class="settings-section-title">Preferences</div>
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">🌙 Dark Mode</div>
+                            <div class="setting-desc">Toggle light/dark theme</div>
+                        </div>
+                        <button class="setting-toggle" id="theme-toggle-setting" onclick="Settings.toggleTheme()"></button>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">🌐 Display Language</div>
+                            <div class="setting-desc">Script shown alongside Kannada</div>
+                        </div>
+                        <select class="setting-select" id="lang-pref" onchange="Settings.setLangPref(this.value)">
+                            <option value="both">Hindi + English</option>
+                            <option value="english">English only</option>
+                            <option value="hindi">Hindi only</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">⏱️ Daily Goal</div>
+                            <div class="setting-desc">Your daily learning target</div>
+                        </div>
+                        <select class="setting-select" id="daily-target" onchange="Settings.setDailyTarget(this.value)">
+                            <option value="5">5 min/day</option>
+                            <option value="10">10 min/day</option>
+                            <option value="20">20 min/day</option>
+                            <option value="30">30 min/day</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-section fade-in">
+                <div class="settings-section-title">Notifications</div>
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">🔔 Daily Reminders</div>
+                            <div class="setting-desc">Get reminded to practice at 9 AM</div>
+                        </div>
+                        <button class="setting-toggle" id="notify-toggle-setting" onclick="Settings.toggleNotifications()"></button>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">🔥 Streak Alerts</div>
+                            <div class="setting-desc">Warning when streak is about to break</div>
+                        </div>
+                        <button class="setting-toggle" id="streak-toggle-setting" onclick="Settings.toggleStreakAlert()"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Stats -->
+            <div class="settings-section fade-in">
+                <div class="settings-section-title">Your Profile</div>
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">📊 Level</div>
+                        </div>
+                        <div class="setting-value" id="stat-level">—</div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">⭐ Total XP</div>
+                        </div>
+                        <div class="setting-value" id="stat-xp">—</div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">🔥 Current Streak</div>
+                        </div>
+                        <div class="setting-value" id="stat-streak">—</div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">🏅 Badges Earned</div>
+                        </div>
+                        <div class="setting-value" id="stat-badges">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export -->
+            <div class="settings-section fade-in">
+                <div class="settings-section-title">Data</div>
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">📤 Export Progress</div>
+                            <div class="setting-desc">Download your learning data</div>
+                        </div>
+                        <div class="export-btns">
+                            <button class="export-btn" onclick="Settings.exportJSON()">📄 JSON</button>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-label">🔄 Reset Onboarding</div>
+                            <div class="setting-desc">Redo the welcome setup flow</div>
+                        </div>
+                        <button class="export-btn" onclick="Settings.resetOnboarding()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div class="settings-section admin-section fade-in" id="admin-section">
+                <div class="settings-section-title">👑 Friends Dashboard</div>
+                <div class="setting-card" id="admin-friends">
+                    <div class="setting-row" style="color:var(--text-muted)">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand"><span class="logo" style="width:36px;height:36px;font-size:1rem">ಕ</span><span>Learn Kannada</span></div>
+        <div class="footer-links">
+            <a href="lessons.html">Lessons</a>
+            <a href="phrases.html">Phrases</a>
+            <a href="talk.html">Talk & Learn</a>
+            <a href="quiz.html">Quiz</a>
+        </div>
+        <p class="footer-copy">Built with ❤️ for friends learning Kannada | ಕನ್ನಡ ಕಲಿಯಿರಿ</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/progress-tracker.js"></script>
+    <script src="../js/gamification.js"></script>
+    <script src="../js/daily.js"></script>
+    <script>
+    const Settings = {
+        init() {
+            this._loadPrefs();
+            auth.onAuthStateChanged(user => {
+                if (user) this._loadStats();
+            });
+        },
+
+        _loadPrefs() {
+            const theme = localStorage.getItem('kannada-theme') || 'dark';
+            document.getElementById('theme-toggle-setting')?.classList.toggle('on', theme === 'dark');
+
+            const langPref = localStorage.getItem('lang_pref') || 'both';
+            const langSelect = document.getElementById('lang-pref');
+            if (langSelect) langSelect.value = langPref;
+
+            const target = localStorage.getItem('daily_target') || '10';
+            const targetSelect = document.getElementById('daily-target');
+            if (targetSelect) targetSelect.value = target;
+
+            const notifyOn = Notification.permission === 'granted' && localStorage.getItem('daily_notify') !== 'off';
+            document.getElementById('notify-toggle-setting')?.classList.toggle('on', notifyOn);
+
+            const streakOn = localStorage.getItem('streak_alerts') !== 'off';
+            document.getElementById('streak-toggle-setting')?.classList.toggle('on', streakOn);
+        },
+
+        _loadStats() {
+            setTimeout(() => {
+                if (!Gamify._data) return;
+                document.getElementById('stat-level').textContent = Gamify.getLevel().name;
+                document.getElementById('stat-xp').textContent = Gamify._data.xp.total + ' XP';
+                document.getElementById('stat-streak').textContent = Gamify._data.streak.current + ' days';
+                document.getElementById('stat-badges').textContent = Gamify._data.badges.earned.length + ' / ' + Gamify.BADGES.length;
+                this._loadAdmin();
+            }, 1500);
+        },
+
+        toggleTheme() {
+            toggleTheme();
+            const theme = document.documentElement.getAttribute('data-theme');
+            document.getElementById('theme-toggle-setting')?.classList.toggle('on', theme === 'dark');
+        },
+
+        setLangPref(val) {
+            localStorage.setItem('lang_pref', val);
+        },
+
+        setDailyTarget(val) {
+            localStorage.setItem('daily_target', val);
+            if (Gamify._uid) {
+                db.collection('users').doc(Gamify._uid).update({ 'settings.dailyTarget': val }).catch(() => {});
+            }
+        },
+
+        async toggleNotifications() {
+            const btn = document.getElementById('notify-toggle-setting');
+            if (Notification.permission !== 'granted') {
+                const perm = await Notification.requestPermission();
+                if (perm !== 'granted') return;
+            }
+            const current = localStorage.getItem('daily_notify') !== 'off';
+            localStorage.setItem('daily_notify', current ? 'off' : 'on');
+            btn?.classList.toggle('on', !current);
+        },
+
+        toggleStreakAlert() {
+            const current = localStorage.getItem('streak_alerts') !== 'off';
+            localStorage.setItem('streak_alerts', current ? 'off' : 'on');
+            document.getElementById('streak-toggle-setting')?.classList.toggle('on', !current);
+        },
+
+        async exportJSON() {
+            if (!Gamify._uid) { alert('Please sign in first'); return; }
+            const doc = await db.collection('users').doc(Gamify._uid).get();
+            if (!doc.exists) return;
+            const data = doc.data();
+            data._exportedAt = new Date().toISOString();
+            data._uid = Gamify._uid;
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kannada-learn-progress-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        },
+
+        resetOnboarding() {
+            localStorage.removeItem('onboarding_done');
+            alert('Onboarding reset! Refresh the home page to see it.');
+        },
+
+        async _loadAdmin() {
+            const section = document.getElementById('admin-section');
+            const container = document.getElementById('admin-friends');
+            if (!section || !container) return;
+
+            const entries = await Gamify.getLeaderboard();
+            if (entries.length <= 1) return;
+
+            section.classList.add('visible');
+            const initial = (name) => (name || '?')[0];
+            container.innerHTML = entries.map(e => {
+                const fallback = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="%237C3AED"/><text x="18" y="24" text-anchor="middle" fill="white" font-size="16">' + initial(e.name) + '</text></svg>');
+                return `<div class="friend-row">
+                    <img class="friend-avatar" src="${e.photoURL || fallback}" onerror="this.src='${fallback}';this.onerror=null" alt="">
+                    <div class="friend-name">${e.name || 'Anonymous'}<br><span style="font-size:0.75rem;color:var(--text-muted)">${e.level} · 🔥${e.streak} days</span></div>
+                    <div class="friend-xp">${e.xp} XP</div>
+                </div>`;
+            }).join('');
+        }
+    };
+
+    Settings.init();
+    </script>
+</body>
+</html>
