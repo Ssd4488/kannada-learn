@@ -140,9 +140,12 @@ function speakPhrase(kannadaText, btnId) {
 }
 
 function formatBotReply(reply) {
-    return addSpeakerButtons(reply.replace(/^[ \t]*\*[ \t]+/gm, '• ').replace(/\n/g, '<br>'))
-        .replace(/\*\*([^*<]+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/(^|[^*\w])\*(\S(?:[^*<]*?\S)?)\*(?!\*)/g, '$1<em>$2</em>');
+    const text = reply
+        .replace(/^[ \t]*\*[ \t]+/gm, '• ')
+        .replace(/^[ \t]*-{3,}[ \t]*(\n|$)/gm, '<hr>')
+        .replace(/(^|[^*\w])\*(?![*\s])((?:\*\*[^*\n]+\*\*|[^*\n])+?)\*(?!\*)/gm, '$1<em>$2</em>')
+        .replace(/\n/g, '<br>');
+    return addSpeakerButtons(text).replace(/\*\*([^*<]+?)\*\*/g, '<strong>$1</strong>');
 }
 
 function addSpeakerButtons(html) {
