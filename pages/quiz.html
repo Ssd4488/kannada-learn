@@ -21,6 +21,19 @@
             color: var(--text-muted);
             margin-top: 0.15rem;
         }
+        .quiz-translit {
+            font-size: 1.05rem;
+            color: var(--primary);
+            font-style: italic;
+            margin: -0.25rem 0 0.75rem;
+        }
+        .quiz-translit:empty { display: none; }
+        .quiz-hint .hint-kn {
+            display: block;
+            margin-top: 0.2rem;
+            font-family: 'Noto Serif Kannada', serif;
+        }
+        .quiz-hint .hint-kn em { font-family: 'Poppins', sans-serif; }
     </style>
 </head>
 <body>
@@ -86,6 +99,7 @@
 
                 <div class="quiz-card">
                     <div class="quiz-question" id="quiz-question"></div>
+                    <div class="quiz-translit" id="quiz-translit"></div>
                     <div class="quiz-hint" id="quiz-hint"></div>
                     <div class="quiz-options" id="quiz-options"></div>
                 </div>

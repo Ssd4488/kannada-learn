@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kannada-learn-v21';
+const CACHE_NAME = 'kannada-learn-v22';
 const STATIC_ASSETS = [
     '/',
     '/index.html',

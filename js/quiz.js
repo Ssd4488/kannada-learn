@@ -43,8 +43,10 @@ function showQuestion() {
     const q = quizQuestions[currentQuestion];
 
     document.getElementById('quiz-question').textContent = q.question;
-    document.getElementById('quiz-hint').textContent =
-        q.type === 'meaning' ? 'What does this Kannada word mean?' : 'Pick the correct Kannada word';
+    document.getElementById('quiz-translit').textContent = q.translit || '';
+    document.getElementById('quiz-hint').innerHTML = q.type === 'meaning'
+        ? 'What does this Kannada word mean?<span class="hint-kn">ಈ ಪದದ ಅರ್ಥ ಏನು? <em>(Ī padada artha ēnu?)</em></span>'
+        : 'Pick the correct Kannada word<span class="hint-kn">ಸರಿಯಾದ ಕನ್ನಡ ಪದವನ್ನು ಆರಿಸಿ <em>(Sariyāda Kannaḍa padavannu ārisi)</em></span>';
 
     const progress = ((currentQuestion) / quizQuestions.length) * 100;
     document.getElementById('progress-bar').style.width = progress + '%';
