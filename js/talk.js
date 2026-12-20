@@ -139,6 +139,12 @@ function speakPhrase(kannadaText, btnId) {
     speakKannadaChat(kannadaText, btn);
 }
 
+function formatBotReply(reply) {
+    return addSpeakerButtons(reply.replace(/^[ \t]*\*[ \t]+/gm, '• ').replace(/\n/g, '<br>'))
+        .replace(/\*\*([^*<]+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*\w])\*(\S(?:[^*<]*?\S)?)\*(?!\*)/g, '$1<em>$2</em>');
+}
+
 function addSpeakerButtons(html) {
     return html.replace(/\*\*([\u0C80-\u0CFF][^*]*)\*\*/g, (match, kannadaText) => {
         speakBtnCounter++;
@@ -266,8 +272,7 @@ async function retryLast() {
     const loadingMsg = chatBox.lastChild;
     const reply = await sendToGemini(msg, true);
     chatBox.removeChild(loadingMsg);
-    const formatted = addSpeakerButtons(reply.replace(/\n/g, '<br>'));
-    addMessage('bot', formatted);
+    addMessage('bot', formatBotReply(reply));
 }
 
 async function handleUserInput(text) {
@@ -283,8 +288,7 @@ async function handleUserInput(text) {
         const loadingMsg = chatBox.lastChild;
         const reply = await sendToGemini(text);
         chatBox.removeChild(loadingMsg);
-        const formatted = addSpeakerButtons(reply.replace(/\n/g, '<br>'));
-        addMessage('bot', formatted);
+        addMessage('bot', formatBotReply(reply));
 
         if (reply.includes('continue')) {
             addMessage('bot', '<button class="btn btn-primary" onclick="sendContinue()" style="margin-top:8px;padding:8px 20px;font-size:1rem">➡️ Continue</button>');
